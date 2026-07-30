@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carta · Pizzería Select · Benicàssim</title>
+<meta name="description" content="Carta de Pizzería Select, Benicàssim. Todas las pizzas a 7,50 €. Abierto todos los días de 20:00 a 23:30. Solo recogida.">
+<meta name="theme-color" content="#14100B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+
+<script>
+/* ==========================================================================
+   LA CARTA — esto es lo ÚNICO que tienes que tocar para actualizar el menú.
+   Cambias aquí, guardas, subes. El QR pegado en el cristal no se toca nunca.
+
+   Alérgenos: G = gluten · L = lácteos · F = frutos secos · P = pescado
+   ========================================================================== */
+const NEGOCIO = {
+  telefono: "34600000000",           // <-- PON AQUÍ EL WHATSAPP REAL (sin + ni espacios)
+  horario:  "Todos los días · 20:00 – 23:30",
+  servicio: "Solo recogida"
+};
+
+const MENU = [
+  {
+    categoria: "Nuestras clásicas",
+    pizzas: [
+      { n: "Margherita",        i: "Salsa de tomate, mozzarella y albahaca",                                        a: ["G","L"] },
+      { n: "Prosciutto",        i: "Salsa de tomate, mozzarella y jamón york",                                      a: ["G","L"] },
+      { n: "Prosciutto Funghi", i: "Salsa de tomate, mozzarella, jamón york y champiñones",                         a: ["G","L"] },
+      { n: "Prosciutto Crudo",  i: "Salsa de tomate, mozzarella, jamón ibérico, rúcula, tomate cherry y parmesano", a: ["G","L"] },
+      { n: "4 Formaggi",        i: "Salsa de tomate, mozzarella, roquefort, emmental y parmesano",                  a: ["G","L"] },
+      { n: "Tonno e Cipolla",   i: "Salsa de tomate, mozzarella, cebolla y atún",                                   a: ["G","L","P"] },
+      { n: "Napolitana",        i: "Salsa de tomate, mozzarella, anchoas y olivas",                                 a: ["G","L","P"] },
+      { n: "Coppa",             i: "Crema de trufa, mozzarella y coppa",                                            a: ["G","L"] }
+    ]
+  },
+  {
+    categoria: "Especialidades de la casa",
+    pizzas: [
+      { n: "Burrata",    i: "Salsa de tomate, mozzarella, tomate cherry, rúcula y burrata", a: ["G","L"] },
+      { n: "Bresaola",   i: "Mozzarella, bresaola, rúcula y parmesano",                     a: ["G","L"] },
+      { n: "Carbonara",  i: "Salsa carbonara, guanciale y parmesano",                       a: ["G","L"] },
+      { n: "Mortadella", i: "Mozzarella, burrata, mortadela y granito de pistacho",         a: ["G","L","F"] },
+      { n: "Tartufata",  i: "Crema de trufa, mozzarella, guanciale y salchicha",            a: ["G","L"] },
+      { n: "Select",     i: "Salsa de tomate, mozzarella, carne de mici y patatas fritas",  a: ["G","L"] }
+    ]
+  },
+  {
+    categoria: "Las favoritas",
+    pizzas: [
+      { n: "Carnívora",   i: "Salsa de tomate, mozzarella, jamón york, bacon y carne picada",                       a: ["G","L"] },
+      { n: "Diavola",     i: "Salsa de tomate, mozzarella y pepperoni picante",                                     a: ["G","L"] },
+      { n: "Barbacoa",    i: "Mozzarella, bacon, jamón york, carne picada, cebolla y salsa BBQ",                    a: ["G","L"] },
+      { n: "Capricciosa", i: "Salsa de tomate, mozzarella, champiñones, jamón york, pepperoni y alcachofa",         a: ["G","L"] },
+      { n: "Vegetariana", i: "Salsa de tomate, mozzarella, champiñones, cebolla, pimiento, aceitunas y alcachofa",  a: ["G","L"] },
+      { n: "4 Stagioni",  i: "Salsa de tomate, mozzarella, jamón york, pimiento, aceitunas y carne picada",         a: ["G","L"] },
+      { n: "Pollo",       i: "Crema agria, mozzarella, maíz, pimiento y pollo",                                     a: ["G","L"] }
+    ]
+  },
+  {
+    categoria: "Pizzas dulces",
+    pizzas: [
+      { n: "Queso, nueces y miel", i: "", a: ["G","L","F"] },
+      { n: "Nutella y nueces",     i: "", a: ["G","L","F"] },
+      { n: "Crema de pistacho",    i: "", a: ["G","L","F"] }
+    ]
+  }
+];
+
+const ALERGENOS = { G: "Gluten", L: "Lácteos", F: "Frutos secos", P: "Pescado" };
+</script>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --char:    #14100B;
+    --surface: #1F1811;
+    --cream:   #F4E9D7;
+    --muted:   #A8967C;
+    --ember:   #F0A227;
+    --rule:    rgba(244, 233, 215, 0.10);
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --body:    "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--char);
+    color: var(--cream);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sheet {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 22px calc(120px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- cabecera ---------- */
+  .head { padding: 46px 0 30px; }
+
+  .wordmark {
+    font-family: var(--display);
+    font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
+    font-weight: 900;
+    font-size: clamp(58px, 19vw, 84px);
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+    color: var(--cream);
+  }
+  .wordmark em { font-style: normal; color: var(--ember); }
+
+  .locale {
+    margin-top: 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---------- la tesis: no hay columna de precios ---------- */
+  .thesis {
+    margin-top: 30px;
+    padding: 22px 20px;
+    background: var(--surface);
+    border-left: 3px solid var(--ember);
+    border-radius: 2px 10px 10px 2px;
+  }
+  .thesis p {
+    font-family: var(--display);
+    font-variation-settings: "opsz" 40, "WONK" 1;
+    font-weight: 600;
+    font-size: 21px;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+  }
+  .thesis p + p { margin-top: 8px; color: var(--ember); }
+
+  .facts {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .facts span { display: inline-flex; align-items: center; gap: 7px; }
+  .facts span::before {
+    content: "";
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--ember);
+    flex: none;
+  }
+
+  /* ---------- categorías ---------- */
+  .cat { margin-top: 42px; }
+
+  .cat-head {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--char);
+    padding: 16px 0 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .cat-head h2 {
+    font-family: var(--display);
+    font-variation-settings: "opsz" 60, "WONK" 1;
+    font-weight: 900;
+    font-size: 25px;
+    letter-spacing: -0.02em;
+  }
+  .cat-head .count {
+    font-family: var(--body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    vertical-align: 0.5em;
+    margin-left: 8px;
+  }
+
+  /* ---------- pizzas ---------- */
+  .item { padding: 17px 0; border-bottom: 1px solid var(--rule); }
+  .item:last-child { border-bottom: 0; }
+
+  .item h3 {
+    font-family: var(--display);
+    font-variation-settings: "opsz" 40, "WONK" 1;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.15;
+    letter-spacing: -0.012em;
+  }
+  .item p {
+    margin-top: 5px;
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .chips { margin-top: 9px; display: flex; gap: 5px; }
+  .chip {
+    width: 19px; height: 19px;
+    display: grid; place-items: center;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* ---------- leyenda ---------- */
+  .legend { margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--rule); }
+  .legend h4 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .legend ul { list-style: none; display: grid; gap: 9px; }
+  .legend li { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--muted); }
+  .legend .chip { color: var(--cream); }
+
+  .disclaimer { margin-top: 22px; font-size: 12px; line-height: 1.5; color: #6E6151; }
+
+  /* ---------- barra fija: el precio vive aquí ---------- */
+  .bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 20;
+    background: rgba(20, 16, 11, 0.93);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--rule);
+    padding: 12px 22px calc(12px + env(safe-area-inset-bottom));
+    transform: translateY(0);
+    animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes rise { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+  .bar-inner {
+    max-width: 480px; margin: 0 auto;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .bar-price { flex: 1; line-height: 1.15; }
+  .bar-price .label {
+    display: block;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .bar-price .value {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--display);
+    font-variation-settings: "opsz" 60, "WONK" 1;
+    font-weight: 900;
+    font-size: 27px;
+    letter-spacing: -0.02em;
+    color: var(--ember);
+  }
+
+  .cta {
+    flex: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ember);
+    color: #14100B;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 13px 18px;
+    border-radius: 999px;
+  }
+  .cta:active { transform: scale(0.97); }
+  .cta svg { width: 17px; height: 17px; fill: currentColor; }
+
+  a:focus-visible, .cta:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<main class="sheet">
+  <header class="head">
+    <div class="wordmark">Select<em>.</em></div>
+    <div class="locale">Pizzería · Benicàssim</div>
+
+    <div class="thesis">
+      <p>Aquí no hay columna de precios.</p>
+      <p>Todas las pizzas, 7,50 €.</p>
+    </div>
+
+    <div class="facts">
+      <span id="fact-horario"></span>
+      <span id="fact-servicio"></span>
+    </div>
+  </header>
+
+  <div id="carta"></div>
+
+  <section class="legend">
+    <h4>Alérgenos</h4>
+    <ul id="leyenda"></ul>
+    <p class="disclaimer">
+      Elaboramos todas las pizzas en la misma cocina, así que no podemos garantizar
+      la ausencia total de trazas. Si tienes una alergia, dínoslo al pedir y te lo confirmamos.
+    </p>
+  </section>
+</main>
+
+<div class="bar">
+  <div class="bar-inner">
+    <div class="bar-price">
+      <span class="label">Todas las pizzas</span>
+      <span class="value">7,50 €</span>
+    </div>
+    <a class="cta" id="cta" href="#">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.1c-.25.69-1.45 1.32-2 1.4-.51.08-1.16.11-1.87-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.06.92 2.21.08.15.13.32.02.52-.1.2-.15.32-.3.5-.15.17-.32.39-.45.52-.15.15-.31.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.13.65-.08.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.72-.18 1.41Z"/></svg>
+      Pedir
+    </a>
+  </div>
+</div>
+
+<script>
+(function () {
+  document.getElementById("fact-horario").textContent  = NEGOCIO.horario;
+  document.getElementById("fact-servicio").textContent = NEGOCIO.servicio;
+
+  const cta = document.getElementById("cta");
+  cta.href = "https://wa.me/" + NEGOCIO.telefono +
+             "?text=" + encodeURIComponent("¡Hola! Quería hacer un pedido para recoger:");
+
+  const carta = document.getElementById("carta");
+  MENU.forEach(function (cat) {
+    const sec = document.createElement("section");
+    sec.className = "cat";
+
+    const head = document.createElement("div");
+    head.className = "cat-head";
+    head.innerHTML = '<h2>' + cat.categoria +
+                     '<span class="count">' + String(cat.pizzas.length).padStart(2, "0") + '</span></h2>';
+    sec.appendChild(head);
+
+    cat.pizzas.forEach(function (p) {
+      const art = document.createElement("article");
+      art.className = "item";
+      const chips = (p.a || []).map(function (k) {
+        return '<span class="chip" title="' + (ALERGENOS[k] || k) + '">' + k + '</span>';
+      }).join("");
+      art.innerHTML = '<h3>' + p.n + '</h3>' +
+                      (p.i ? '<p>' + p.i + '</p>' : '') +
+                      (chips ? '<div class="chips">' + chips + '</div>' : '');
+      sec.appendChild(art);
+    });
+
+    carta.appendChild(sec);
+  });
+
+  const ley = document.getElementById("leyenda");
+  Object.keys(ALERGENOS).forEach(function (k) {
+    const li = document.createElement("li");
+    li.innerHTML = '<span class="chip">' + k + '</span>' + ALERGENOS[k];
+    ley.appendChild(li);
+  });
+})();
+</script>
+
+</body>
+</html>
